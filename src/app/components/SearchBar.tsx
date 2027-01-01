@@ -13,11 +13,17 @@ export default function SearchBar() {
   };
   return (
     <form
+      role="search"
       className="flex justify-center md:justify-between"
       onSubmit={handleSubmit}
     >
+      <label htmlFor="gallery-search" className="sr-only">
+        Search images
+      </label>
       <input
         type="text"
+        id="gallery-search"
+        name="query"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search"
